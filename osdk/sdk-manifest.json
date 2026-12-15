@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-loop-system-dynamics-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiLoopSystemDynamics",
+  "ontologySha256": "b67bbd7d78aab8f41d8220bcbc85987b67dc1c94d5d67cb6c81bfcac3a867ed3",
+  "ontologyMetadataSha256": "da5b72b2a1ebf9a9f0fcc6ed9ebe8c216edac4f390301747c05639b8014470a0",
+  "sdkTreeSha256": "8cce31b213e765026a50b750ca5d2f868a17497949ca1566b058fc68108ce1f9",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "aad6858ad1cb6ab8812d41ba460c498b4f4b7904215f2db062798069b033897a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5cbfccdf85b161c15bd6a9a836a51a4c872550ebbf7443ebf728f40a37c61647"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6ea8ada59eeb5bb0d53ac3af4a520517994f623f35352e7298cde47f57fdd935"
+    },
+    {
+      "path": "sdk/ontology/actions/appendEvidenceEntry.ts",
+      "sha256": "7ba6ef5079117829830ec4dd9b57f7222ccbfdad55a4e9e0c5c7cea7a3aac472"
+    },
+    {
+      "path": "sdk/ontology/actions/captureFleetTopology.ts",
+      "sha256": "84ed3acf6dd993db52d2a4837c5c1f73e2af218360315e5e642f53e5f8204166"
+    },
+    {
+      "path": "sdk/ontology/actions/completeLoopRun.ts",
+      "sha256": "8464f92e9114bafad00e380e0229b7ba1ea1dd14b0ba0c12299b8eaded7e1b67"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestEntityFacts.ts",
+      "sha256": "0e89004d78797648dcc73d7d386adc616e95d8fcab50e6bd0597e8b62c6c11a5"
+    },
+    {
+      "path": "sdk/ontology/actions/rankIntervention.ts",
+      "sha256": "e63c6b7e8ba3ebea0aa8a81d18033b165bcbee62173f17e2b7047eae3d401870"
+    },
+    {
+      "path": "sdk/ontology/actions/startLoopRun.ts",
+      "sha256": "e4759f631ca884b214601cc6ea87d4ba31283c75da0b675f2feb9cb56b0724d7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e60440a40723f96a5c64248faa01b7bce9d1db3595319a7275b1f3cb9582d8c1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "52d1852db54ef9774820f9e9167c16e12d2276354ae94cf461f38502fbdaee18"
+    },
+    {
+      "path": "sdk/ontology/objects/DynamicsEvaluation.ts",
+      "sha256": "c9b21862c60dfff616a83e1871a00843ac45f16029385ce56cab473b16c3af87"
+    },
+    {
+      "path": "sdk/ontology/objects/EvidenceLedgerEntry.ts",
+      "sha256": "f34b80da8e0e8cd53b604ff4982cf425c5d018df29d3155a765d39f22d4020b5"
+    },
+    {
+      "path": "sdk/ontology/objects/FleetSyncTopology.ts",
+      "sha256": "ed1bc9c87e77d8fbbd0afb95db5b6be80ab6a3c9f75fc7b948d3091f4fc65c83"
+    },
+    {
+      "path": "sdk/ontology/objects/LoopRun.ts",
+      "sha256": "4de2f695f3b2af835d1e624884a7ef03118406239ab227dafcd37b59f40d80b4"
+    },
+    {
+      "path": "sdk/ontology/objects/ObservedEntity.ts",
+      "sha256": "e6d43d1fd5e6ab8ce816e4599f25a5ce79fd85146235dd47eb37620f8144d24a"
+    },
+    {
+      "path": "sdk/ontology/objects/RankedIntervention.ts",
+      "sha256": "55da5e6109008ab797d1203e2abe5901c9d5d6bf7b807f39c0626d9123d50e0f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
