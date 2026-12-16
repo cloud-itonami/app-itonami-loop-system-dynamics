@@ -2,7 +2,7 @@
   "actionTypes": {
     "append-evidence-entry": {
       "apiName": "append-evidence-entry",
-      "description": "Appends a new immutable entry to the evidence ledger, recording the report path and cryptographic hash of the evidence payload.",
+      "description": "Appends an immutable evidence record to the ledger for auditability.",
       "displayName": "Append Evidence Entry",
       "operations": [
         {
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "appendedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AppendedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -38,22 +38,22 @@
           "required": true,
           "typeClasses": []
         },
-        "entityId": {
+        "evidencePayload": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
+          "displayName": "EvidencePayload",
           "required": true,
           "typeClasses": []
         },
-        "evidenceHash": {
+        "evidenceType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EvidenceHash",
-          "required": false,
+          "displayName": "EvidenceType",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -136,22 +136,40 @@
           "required": true,
           "typeClasses": []
         },
-        "ledgerFile": {
+        "loopRunId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LedgerFile",
+          "displayName": "LoopRunId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RecordedAt",
           "required": true,
           "typeClasses": []
         },
-        "reportPath": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportPath",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +196,7 @@
     },
     "capture-fleet-topology": {
       "apiName": "capture-fleet-topology",
-      "description": "Captures a point-in-time snapshot of fleet synchronization topology including node counts, edge counts, and sync lag metrics.",
+      "description": "Captures a point-in-time snapshot of fleet synchronization topology.",
       "displayName": "Capture Fleet Topology",
       "operations": [
         {
@@ -187,6 +205,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capturedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CapturedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -196,30 +232,12 @@
           "required": true,
           "typeClasses": []
         },
-        "edgeCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EdgeCount",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -291,7 +309,7 @@
           },
           "description": "",
           "displayName": "IsConsistent",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "nodeCount": {
@@ -303,22 +321,31 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "syncLagSeconds": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "SyncLagSeconds",
-          "required": false,
-          "typeClasses": []
-        },
-        "topologizedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "TopologizedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "topologyId": {
@@ -354,7 +381,7 @@
     },
     "complete-loop-run": {
       "apiName": "complete-loop-run",
-      "description": "Marks a running loop run as completed, sets the completedAt timestamp, and triggers evidence ledger recording.",
+      "description": "Marks a loop run as completed and records final status.",
       "displayName": "Complete Loop Run",
       "operations": [
         {
@@ -363,13 +390,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CompletedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -378,15 +414,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "domainTag": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DomainTag",
           "required": true,
           "typeClasses": []
         },
@@ -406,15 +433,6 @@
           "description": "",
           "displayName": "EntityCount",
           "required": false,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -479,12 +497,39 @@
             }
           }
         },
-        "runId": {
+        "loopRunId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunId",
+          "displayName": "LoopRunId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunStatus",
           "required": true,
           "typeClasses": []
         },
@@ -495,15 +540,6 @@
           "description": "",
           "displayName": "StartedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,7 +566,7 @@
     },
     "ingest-entity-facts": {
       "apiName": "ingest-entity-facts",
-      "description": "Creates or updates an observed entity record with real-world stock and flow facts from an external data source.",
+      "description": "Ingests real stock/flow facts for an observed entity from external sources.",
       "displayName": "Ingest Entity Facts",
       "operations": [
         {
@@ -539,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -557,6 +602,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityCategory",
+          "required": true,
+          "typeClasses": []
+        },
         "entityId": {
           "dataType": {
             "type": "string"
@@ -572,15 +626,6 @@
           },
           "description": "",
           "displayName": "EntityName",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityType",
           "required": true,
           "typeClasses": []
         },
@@ -610,6 +655,15 @@
               }
             }
           }
+        },
+        "flowRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FlowRate",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -646,31 +700,58 @@
             }
           }
         },
-        "ingestedAt": {
+        "lastObservedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "IngestedAt",
+          "displayName": "LastObservedAt",
           "required": false,
           "typeClasses": []
         },
-        "isVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceUrl": {
+        "loopRunId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceUrl",
+          "displayName": "LoopRunId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "stockLevel": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "StockLevel",
           "required": true,
+          "typeClasses": []
+        },
+        "topologyId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TopologyId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -697,7 +778,7 @@
     },
     "rank-intervention": {
       "apiName": "rank-intervention",
-      "description": "Assigns a rank and expected impact score to a proposed intervention based on dynamics evaluation results.",
+      "description": "Ranks a candidate intervention based on dynamics evaluation scores.",
       "displayName": "Rank Intervention",
       "operations": [
         {
@@ -706,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -724,13 +814,13 @@
           "required": true,
           "typeClasses": []
         },
-        "entityId": {
+        "evaluationId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
-          "required": true,
+          "displayName": "EvaluationId",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -766,7 +856,7 @@
           },
           "description": "",
           "displayName": "ExpectedImpact",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -822,12 +912,21 @@
           "required": true,
           "typeClasses": []
         },
-        "proposedAt": {
+        "isApproved": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "ProposedAt",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -840,12 +939,12 @@
           "required": true,
           "typeClasses": []
         },
-        "targetEntityType": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetEntityType",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -873,7 +972,7 @@
     },
     "start-loop-run": {
       "apiName": "start-loop-run",
-      "description": "Initiates a new system-dynamics loop run for a specified domain tag and set of observed entities, transitioning status to running.",
+      "description": "Initiates a new system-dynamics loop run with a specified set of entities.",
       "displayName": "Start Loop Run",
       "operations": [
         {
@@ -882,13 +981,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CompletedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -897,15 +1005,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "domainTag": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DomainTag",
           "required": true,
           "typeClasses": []
         },
@@ -925,15 +1024,6 @@
           "description": "",
           "displayName": "EntityCount",
           "required": false,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -998,12 +1088,39 @@
             }
           }
         },
-        "runId": {
+        "loopRunId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunId",
+          "displayName": "LoopRunId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunStatus",
           "required": true,
           "typeClasses": []
         },
@@ -1014,15 +1131,6 @@
           "description": "",
           "displayName": "StartedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1050,117 +1158,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-loop-system-dynamics under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DynamicsEvaluation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,19 +1269,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "evaluatedEntities",
-          "cardinality": "MANY",
-          "displayName": "evaluatedEntities",
-          "linkTypeRid": "ri.DynamicsEvaluation.evaluated-entities.ObservedEntity",
+          "apiName": "observedEntity",
+          "cardinality": "ONE",
+          "displayName": "observedEntity",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ObservedEntity.observed-entity-has-evaluation.DynamicsEvaluation",
           "objectTypeApiName": "ObservedEntity",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceEvaluation",
-          "cardinality": "ONE",
-          "displayName": "sourceEvaluation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RankedIntervention.proposed-interventions.DynamicsEvaluation",
+          "apiName": "interventions",
+          "cardinality": "MANY",
+          "displayName": "interventions",
+          "linkTypeRid": "ri.DynamicsEvaluation.evaluation-yields-intervention.RankedIntervention",
           "objectTypeApiName": "RankedIntervention",
           "status": "ACTIVE"
         }
@@ -1190,7 +1290,7 @@
         "aliases": [],
         "apiName": "DynamicsEvaluation",
         "datasources": [],
-        "description": "The scoring result produced by kotoba-lang/dynamics for a set of entities, including leverage-point math and loop-archetype structural strength.",
+        "description": "A scoring result produced by kotoba-lang/dynamics for a given entity or loop archetype.",
         "displayName": "Dynamics Evaluation",
         "icon": {
           "color": "#2D72D2",
@@ -1198,26 +1298,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "evaluationId",
         "properties": {
-          "archetypeLabel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArchetypeLabel",
-            "rid": "ri.DynamicsEvaluation.archetypeLabel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "confidence": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Confidence",
-            "rid": "ri.DynamicsEvaluation.confidence",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DynamicsEvaluation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1320,6 +1408,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "loopArchetype": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LoopArchetype",
+            "rid": "ri.DynamicsEvaluation.loopArchetype",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DynamicsEvaluation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DynamicsEvaluation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "structuralStrength": {
             "dataType": {
               "type": "double"
@@ -1359,14 +1483,14 @@
         },
         "rid": "ri.DynamicsEvaluation",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "evaluationId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "EvidenceLedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1375,11 +1499,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceRun",
+          "apiName": "loopRun",
           "cardinality": "ONE",
-          "displayName": "sourceRun",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LoopRun.recorded-evidence.EvidenceLedgerEntry",
+          "displayName": "loopRun",
+          "foreignKeyPropertyApiName": "loopRunId",
+          "linkTypeRid": "ri.LoopRun.loop-run-produces-evidence.EvidenceLedgerEntry",
           "objectTypeApiName": "LoopRun",
           "status": "ACTIVE"
         }
@@ -1388,7 +1512,7 @@
         "aliases": [],
         "apiName": "EvidenceLedgerEntry",
         "datasources": [],
-        "description": "An append-only record in the evidence ledger capturing the outcome of a loop run, including reports written and decisions made.",
+        "description": "An append-only ledger record capturing evidence from a loop run.",
         "displayName": "Evidence Ledger Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1396,14 +1520,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "ledgerEntryId",
         "properties": {
-          "appendedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AppendedAt",
-            "rid": "ri.EvidenceLedgerEntry.appendedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EvidenceLedgerEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1434,24 +1558,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
+          "evidencePayload": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntityId",
-            "rid": "ri.EvidenceLedgerEntry.entityId",
+            "displayName": "EvidencePayload",
+            "rid": "ri.EvidenceLedgerEntry.evidencePayload",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evidenceHash": {
+          "evidenceType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EvidenceHash",
-            "rid": "ri.EvidenceLedgerEntry.evidenceHash",
+            "displayName": "EvidenceType",
+            "rid": "ri.EvidenceLedgerEntry.evidenceType",
             "status": {
               "type": "active"
             },
@@ -1506,24 +1630,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ledgerFile": {
+          "loopRunId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LedgerFile",
-            "rid": "ri.EvidenceLedgerEntry.ledgerFile",
+            "displayName": "LoopRunId",
+            "rid": "ri.EvidenceLedgerEntry.loopRunId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportPath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportPath",
-            "rid": "ri.EvidenceLedgerEntry.reportPath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EvidenceLedgerEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RecordedAt",
+            "rid": "ri.EvidenceLedgerEntry.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EvidenceLedgerEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1557,14 +1705,14 @@
         },
         "rid": "ri.EvidenceLedgerEntry",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "ledgerEntryId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FleetSyncTopology": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1573,10 +1721,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "topologyNodes",
+          "apiName": "topologyEntities",
           "cardinality": "MANY",
-          "displayName": "topologyNodes",
-          "linkTypeRid": "ri.FleetSyncTopology.topology-nodes.ObservedEntity",
+          "displayName": "topologyEntities",
+          "linkTypeRid": "ri.FleetSyncTopology.fleet-topology-contains-entity.ObservedEntity",
           "objectTypeApiName": "ObservedEntity",
           "status": "ACTIVE"
         }
@@ -1585,7 +1733,7 @@
         "aliases": [],
         "apiName": "FleetSyncTopology",
         "datasources": [],
-        "description": "A topology graph describing synchronization relationships among fleet entities, used for fleet-sync domain analysis within the loop.",
+        "description": "Topology snapshot of fleet synchronization state across entities.",
         "displayName": "Fleet Sync Topology",
         "icon": {
           "color": "#2D72D2",
@@ -1593,8 +1741,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "topologyId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FleetSyncTopology.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capturedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CapturedAt",
+            "rid": "ri.FleetSyncTopology.capturedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1607,36 +1779,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "edgeCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EdgeCount",
-            "rid": "ri.FleetSyncTopology.edgeCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.FleetSyncTopology.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.FleetSyncTopology.entityId",
             "status": {
               "type": "active"
             },
@@ -1691,24 +1839,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "syncLagSeconds": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SyncLagSeconds",
-            "rid": "ri.FleetSyncTopology.syncLagSeconds",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FleetSyncTopology.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "topologizedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "TopologizedAt",
-            "rid": "ri.FleetSyncTopology.topologizedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FleetSyncTopology.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncLagSeconds": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SyncLagSeconds",
+            "rid": "ri.FleetSyncTopology.syncLagSeconds",
             "status": {
               "type": "active"
             },
@@ -1754,14 +1914,14 @@
         },
         "rid": "ri.FleetSyncTopology",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "topologyId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "LoopRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1770,19 +1930,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "observedEntities",
-          "cardinality": "MANY",
-          "displayName": "observedEntities",
-          "linkTypeRid": "ri.LoopRun.observed-entities-in-run.ObservedEntity",
-          "objectTypeApiName": "ObservedEntity",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "evidenceEntries",
           "cardinality": "MANY",
           "displayName": "evidenceEntries",
-          "linkTypeRid": "ri.LoopRun.recorded-evidence.EvidenceLedgerEntry",
+          "linkTypeRid": "ri.LoopRun.loop-run-produces-evidence.EvidenceLedgerEntry",
           "objectTypeApiName": "EvidenceLedgerEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveredEntities",
+          "cardinality": "MANY",
+          "displayName": "coveredEntities",
+          "linkTypeRid": "ri.LoopRun.loop-run-covers-entity.ObservedEntity",
+          "objectTypeApiName": "ObservedEntity",
           "status": "ACTIVE"
         }
       ],
@@ -1790,7 +1950,7 @@
         "aliases": [],
         "apiName": "LoopRun",
         "datasources": [],
-        "description": "A single execution of the observe-evaluate-decide-act-record pipeline, scoped to a set of entities and a specific analysis domain.",
+        "description": "A single execution of the observe-evaluate-decide-act-record loop.",
         "displayName": "Loop Run",
         "icon": {
           "color": "#2D72D2",
@@ -1798,8 +1958,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "loopRunId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LoopRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1818,18 +1990,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.LoopRun.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "domainTag": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DomainTag",
-            "rid": "ri.LoopRun.domainTag",
             "status": {
               "type": "active"
             },
@@ -1860,18 +2020,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.LoopRun.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1896,12 +2044,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runId": {
+          "loopRunId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunId",
-            "rid": "ri.LoopRun.runId",
+            "displayName": "LoopRunId",
+            "rid": "ri.LoopRun.loopRunId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LoopRun.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LoopRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunStatus",
+            "rid": "ri.LoopRun.runStatus",
             "status": {
               "type": "active"
             },
@@ -1914,18 +2098,6 @@
             },
             "displayName": "StartedAt",
             "rid": "ri.LoopRun.startedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.LoopRun.status",
             "status": {
               "type": "active"
             },
@@ -1959,14 +2131,14 @@
         },
         "rid": "ri.LoopRun",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "loopRunId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ObservedEntity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1975,30 +2147,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "containingRun",
-          "cardinality": "ONE",
-          "displayName": "containingRun",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LoopRun.observed-entities-in-run.ObservedEntity",
-          "objectTypeApiName": "LoopRun",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "evaluation",
-          "cardinality": "ONE",
-          "displayName": "evaluation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DynamicsEvaluation.evaluated-entities.ObservedEntity",
+          "apiName": "evaluations",
+          "cardinality": "MANY",
+          "displayName": "evaluations",
+          "linkTypeRid": "ri.ObservedEntity.observed-entity-has-evaluation.DynamicsEvaluation",
           "objectTypeApiName": "DynamicsEvaluation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "topology",
+          "apiName": "loopRun",
           "cardinality": "ONE",
-          "displayName": "topology",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FleetSyncTopology.topology-nodes.ObservedEntity",
+          "displayName": "loopRun",
+          "foreignKeyPropertyApiName": "loopRunId",
+          "linkTypeRid": "ri.LoopRun.loop-run-covers-entity.ObservedEntity",
+          "objectTypeApiName": "LoopRun",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "fleetTopology",
+          "cardinality": "ONE",
+          "displayName": "fleetTopology",
+          "foreignKeyPropertyApiName": "topologyId",
+          "linkTypeRid": "ri.FleetSyncTopology.fleet-topology-contains-entity.ObservedEntity",
           "objectTypeApiName": "FleetSyncTopology",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.loop-system-dynamics-to-repository-anchor.ObservedEntity",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.loop-system-dynamics-to-canonical-parent.ObservedEntity",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2006,7 +2195,7 @@
         "aliases": [],
         "apiName": "ObservedEntity",
         "datasources": [],
-        "description": "A real-world entity with stock and flow facts that has been ingested into the system-dynamics model for observation.",
+        "description": "A real-world entity with stock/flow facts ingested for system-dynamics modeling.",
         "displayName": "Observed Entity",
         "icon": {
           "color": "#2D72D2",
@@ -2016,6 +2205,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ObservedEntity.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2034,6 +2235,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ObservedEntity.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityCategory",
+            "rid": "ri.ObservedEntity.entityCategory",
             "status": {
               "type": "active"
             },
@@ -2064,24 +2277,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityType",
-            "rid": "ri.ObservedEntity.entityType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.ObservedEntity.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flowRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FlowRate",
+            "rid": "ri.ObservedEntity.flowRate",
             "status": {
               "type": "active"
             },
@@ -2100,36 +2313,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ingestedAt": {
+          "lastObservedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "IngestedAt",
-            "rid": "ri.ObservedEntity.ingestedAt",
+            "displayName": "LastObservedAt",
+            "rid": "ri.ObservedEntity.lastObservedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsVerified",
-            "rid": "ri.ObservedEntity.isVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceUrl": {
+          "loopRunId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceUrl",
-            "rid": "ri.ObservedEntity.sourceUrl",
+            "displayName": "LoopRunId",
+            "rid": "ri.ObservedEntity.loopRunId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ObservedEntity.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ObservedEntity.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stockLevel": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "StockLevel",
+            "rid": "ri.ObservedEntity.stockLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "topologyId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TopologyId",
+            "rid": "ri.ObservedEntity.topologyId",
             "status": {
               "type": "active"
             },
@@ -2170,7 +2419,7 @@
     "RankedIntervention": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2179,10 +2428,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "proposedInterventions",
-          "cardinality": "MANY",
-          "displayName": "proposedInterventions",
-          "linkTypeRid": "ri.RankedIntervention.proposed-interventions.DynamicsEvaluation",
+          "apiName": "evaluation",
+          "cardinality": "ONE",
+          "displayName": "evaluation",
+          "foreignKeyPropertyApiName": "evaluationId",
+          "linkTypeRid": "ri.DynamicsEvaluation.evaluation-yields-intervention.RankedIntervention",
           "objectTypeApiName": "DynamicsEvaluation",
           "status": "ACTIVE"
         }
@@ -2191,7 +2441,7 @@
         "aliases": [],
         "apiName": "RankedIntervention",
         "datasources": [],
-        "description": "A proposed intervention ranked by expected system-dynamics impact, produced during the decide phase of the loop.",
+        "description": "A ranked intervention candidate derived from dynamics evaluation, ready for decision.",
         "displayName": "Ranked Intervention",
         "icon": {
           "color": "#2D72D2",
@@ -2199,8 +2449,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "interventionId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RankedIntervention.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2225,12 +2487,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
+          "evaluationId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntityId",
-            "rid": "ri.RankedIntervention.entityId",
+            "displayName": "EvaluationId",
+            "rid": "ri.RankedIntervention.evaluationId",
             "status": {
               "type": "active"
             },
@@ -2297,12 +2559,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposedAt": {
+          "isApproved": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "ProposedAt",
-            "rid": "ri.RankedIntervention.proposedAt",
+            "displayName": "IsApproved",
+            "rid": "ri.RankedIntervention.isApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RankedIntervention.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2321,12 +2595,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetEntityType": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetEntityType",
-            "rid": "ri.RankedIntervention.targetEntityType",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RankedIntervention.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2360,57 +2634,179 @@
         },
         "rid": "ri.RankedIntervention",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "interventionId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "loopSystemDynamicsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "loopSystemDynamicsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.loop-system-dynamics-to-repository-anchor.ObservedEntity",
+          "objectTypeApiName": "ObservedEntity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "loopSystemDynamicsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "loopSystemDynamicsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.loop-system-dynamics-to-canonical-parent.ObservedEntity",
+          "objectTypeApiName": "ObservedEntity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiLoopSystemDynamics",
-    "description": "Provider-neutral system-dynamics observation loop that observes real entity facts, evaluates them via kotoba-lang dynamics scoring, decides ranked interventions, acts by writing reports, and records e",
-    "displayName": "Loop System Dynamics Ontology",
+    "description": "Provider-neutral system-dynamics observation loop that observes real entity facts, evaluates leverage through kotoba-lang dynamics scoring, ranks interventions, and records append-only evidence.",
+    "displayName": "Loop System Dynamics",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-loop-system-dynamics-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

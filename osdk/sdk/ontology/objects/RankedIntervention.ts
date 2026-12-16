@@ -17,25 +17,33 @@ import type {
 
 export namespace RankedIntervention {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
+    | 'evaluationId'
     | 'executionMode'
     | 'expectedImpact'
     | 'governanceStatus'
     | 'interventionDescription'
     | 'interventionId'
-    | 'proposedAt'
+    | 'isApproved'
+    | 'ontologyVerificationState'
     | 'rank'
-    | 'targetEntityType'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly proposedInterventions: DynamicsEvaluation.ObjectSet;
+    readonly evaluation: $SingleLinkAccessor<DynamicsEvaluation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +59,9 @@ export namespace RankedIntervention {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EvaluationId'
      */
-    readonly entityId: $PropType['string'];
+    readonly evaluationId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,13 +91,19 @@ export namespace RankedIntervention {
      *
      *   display name: 'InterventionId'
      */
-    readonly interventionId: $PropType['string'] | undefined;
+    readonly interventionId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAt'
+     *   display name: 'IsApproved'
      */
-    readonly proposedAt: $PropType['timestamp'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +113,9 @@ export namespace RankedIntervention {
     /**
      *   property status: active
      *
-     *   display name: 'TargetEntityType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetEntityType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +149,16 @@ export interface RankedIntervention extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RankedIntervention';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'interventionId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RankedIntervention.ObjectSet;
     props: RankedIntervention.Props;
     linksType: RankedIntervention.Links;
     strictProps: RankedIntervention.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'interventionId';
     apiName: 'RankedIntervention';
-    description: 'A proposed intervention ranked by expected system-dynamics impact, produced during the decide phase of the loop.';
+    description: 'A ranked intervention candidate derived from dynamics evaluation, ready for decision.';
     displayName: 'Ranked Intervention';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface RankedIntervention extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proposedInterventions: $ObjectMetadata.Link<DynamicsEvaluation, true>;
+      evaluation: $ObjectMetadata.Link<DynamicsEvaluation, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'interventionId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +200,9 @@ export interface RankedIntervention extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EvaluationId'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      evaluationId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,13 +232,19 @@ export interface RankedIntervention extends $ObjectTypeDefinition {
        *
        *   display name: 'InterventionId'
        */
-      interventionId: $PropertyDef<'string', 'nullable', 'single'>;
+      interventionId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAt'
+       *   display name: 'IsApproved'
        */
-      proposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +254,9 @@ export interface RankedIntervention extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetEntityType'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetEntityType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface RankedIntervention extends $ObjectTypeDefinition {
     };
     rid: 'ri.RankedIntervention';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'interventionId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const RankedIntervention = {
   type: 'object',
   apiName: 'RankedIntervention',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'interventionId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RankedIntervention',

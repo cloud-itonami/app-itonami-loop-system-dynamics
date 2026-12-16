@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestEntityFacts {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace ingestEntityFacts {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityCategory: {
+      displayName: 'EntityCategory';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     entityId: {
       displayName: 'EntityId';
@@ -35,17 +47,17 @@ export namespace ingestEntityFacts {
       nullable: false;
       type: 'string';
     };
-    entityType: {
-      displayName: 'EntityType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    flowRate: {
+      displayName: 'FlowRate';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,22 +65,40 @@ export namespace ingestEntityFacts {
       nullable: false;
       type: 'string';
     };
-    ingestedAt: {
-      displayName: 'IngestedAt';
+    lastObservedAt: {
+      displayName: 'LastObservedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    loopRunId: {
+      displayName: 'LoopRunId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    sourceUrl: {
-      displayName: 'SourceUrl';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    stockLevel: {
+      displayName: 'StockLevel';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    topologyId: {
+      displayName: 'TopologyId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +116,38 @@ export namespace ingestEntityFacts {
   };
 
   /**
-   * Creates or updates an observed entity record with real-world stock and flow facts from an external data source.
+   * Ingests real stock/flow facts for an observed entity from external sources.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly entityName: ActionParam.PrimitiveType<'string'>;
 
-    readonly entityType: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly flowRate?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastObservedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly loopRunId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceUrl: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly stockLevel: ActionParam.PrimitiveType<'double'>;
+
+    readonly topologyId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +157,7 @@ export namespace ingestEntityFacts {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or updates an observed entity record with real-world stock and flow facts from an external data source.
+     * Ingests real stock/flow facts for an observed entity from external sources.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestEntityFacts.Params,
@@ -132,29 +172,34 @@ export namespace ingestEntityFacts {
 }
 
 /**
- * Creates or updates an observed entity record with real-world stock and flow facts from an external data source.
+ * Ingests real stock/flow facts for an observed entity from external sources.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityCategory
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} entityName
- * @param {ActionParam.PrimitiveType<"string">} entityType
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} [flowRate]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} sourceUrl
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastObservedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [loopRunId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} stockLevel
+ * @param {ActionParam.PrimitiveType<"string">} [topologyId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ingestEntityFacts extends ActionDefinition<ingestEntityFacts.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestEntityFacts';
-    description: 'Creates or updates an observed entity record with real-world stock and flow facts from an external data source.';
+    description: 'Ingests real stock/flow facts for an observed entity from external sources.';
     displayName: 'Ingest Entity Facts';
     modifiedEntities: {
       ObservedEntity: {

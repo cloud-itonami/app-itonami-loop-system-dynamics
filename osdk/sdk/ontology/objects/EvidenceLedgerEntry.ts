@@ -17,31 +17,33 @@ import type {
 
 export namespace EvidenceLedgerEntry {
   export type PropertyKeys =
-    | 'appendedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
-    | 'evidenceHash'
+    | 'evidencePayload'
+    | 'evidenceType'
     | 'executionMode'
     | 'governanceStatus'
     | 'isImmutable'
     | 'ledgerEntryId'
-    | 'ledgerFile'
-    | 'reportPath'
+    | 'loopRunId'
+    | 'ontologyVerificationState'
+    | 'recordedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceRun: $SingleLinkAccessor<LoopRun>;
+    readonly loopRun: $SingleLinkAccessor<LoopRun>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppendedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly appendedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +59,15 @@ export namespace EvidenceLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EvidencePayload'
      */
-    readonly entityId: $PropType['string'];
+    readonly evidencePayload: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceHash'
+     *   display name: 'EvidenceType'
      */
-    readonly evidenceHash: $PropType['string'] | undefined;
+    readonly evidenceType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,19 +91,31 @@ export namespace EvidenceLedgerEntry {
      *
      *   display name: 'LedgerEntryId'
      */
-    readonly ledgerEntryId: $PropType['string'] | undefined;
+    readonly ledgerEntryId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LedgerFile'
+     *   display name: 'LoopRunId'
      */
-    readonly ledgerFile: $PropType['string'] | undefined;
+    readonly loopRunId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportPath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportPath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecordedAt'
+     */
+    readonly recordedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +149,16 @@ export interface EvidenceLedgerEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EvidenceLedgerEntry';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'ledgerEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EvidenceLedgerEntry.ObjectSet;
     props: EvidenceLedgerEntry.Props;
     linksType: EvidenceLedgerEntry.Links;
     strictProps: EvidenceLedgerEntry.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'ledgerEntryId';
     apiName: 'EvidenceLedgerEntry';
-    description: 'An append-only record in the evidence ledger capturing the outcome of a loop run, including reports written and decisions made.';
+    description: 'An append-only ledger record capturing evidence from a loop run.';
     displayName: 'Evidence Ledger Entry';
     icon: {
       type: 'blueprint';
@@ -153,24 +167,24 @@ export interface EvidenceLedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceRun: $ObjectMetadata.Link<LoopRun, false>;
+      loopRun: $ObjectMetadata.Link<LoopRun, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'ledgerEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AppendedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      appendedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +200,15 @@ export interface EvidenceLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EvidencePayload'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      evidencePayload: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceHash'
+       *   display name: 'EvidenceType'
        */
-      evidenceHash: $PropertyDef<'string', 'nullable', 'single'>;
+      evidenceType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,19 +232,31 @@ export interface EvidenceLedgerEntry extends $ObjectTypeDefinition {
        *
        *   display name: 'LedgerEntryId'
        */
-      ledgerEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      ledgerEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerFile'
+       *   display name: 'LoopRunId'
        */
-      ledgerFile: $PropertyDef<'string', 'nullable', 'single'>;
+      loopRunId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportPath'
+       *   display name: 'OntologyVerificationState'
        */
-      reportPath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecordedAt'
+       */
+      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface EvidenceLedgerEntry extends $ObjectTypeDefinition {
     };
     rid: 'ri.EvidenceLedgerEntry';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'ledgerEntryId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const EvidenceLedgerEntry = {
   type: 'object',
   apiName: 'EvidenceLedgerEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'ledgerEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EvidenceLedgerEntry',

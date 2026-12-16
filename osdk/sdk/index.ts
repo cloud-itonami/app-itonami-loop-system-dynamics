@@ -15,7 +15,9 @@ export {
   DynamicsEvaluation,
   EvidenceLedgerEntry,
   FleetSyncTopology,
+  RepositoryAnchor,
   LoopRun,
+  SekaiShushuDomain,
   ObservedEntity,
   RankedIntervention,
 } from './ontology/objects.js';

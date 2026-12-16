@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ObservedEntity } from './ObservedEntity.js';
 import type { EvidenceLedgerEntry } from './EvidenceLedgerEntry.js';
+import type { ObservedEntity } from './ObservedEntity.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +18,33 @@ import type {
 
 export namespace LoopRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
-    | 'domainTag'
     | 'egressPermitted'
     | 'entityCount'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'runId'
+    | 'loopRunId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'runStatus'
     | 'startedAt'
-    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly coveredEntities: ObservedEntity.ObjectSet;
     readonly evidenceEntries: EvidenceLedgerEntry.ObjectSet;
-    readonly observedEntities: ObservedEntity.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,12 +60,6 @@ export namespace LoopRun {
     /**
      *   property status: active
      *
-     *   display name: 'DomainTag'
-     */
-    readonly domainTag: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
@@ -68,12 +69,6 @@ export namespace LoopRun {
      *   display name: 'EntityCount'
      */
     readonly entityCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,21 +84,33 @@ export namespace LoopRun {
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'LoopRunId'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly loopRunId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunStatus'
+     */
+    readonly runStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StartedAt'
      */
     readonly startedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +144,16 @@ export interface LoopRun extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'LoopRun';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'loopRunId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: LoopRun.ObjectSet;
     props: LoopRun.Props;
     linksType: LoopRun.Links;
     strictProps: LoopRun.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'loopRunId';
     apiName: 'LoopRun';
-    description: 'A single execution of the observe-evaluate-decide-act-record pipeline, scoped to a set of entities and a specific analysis domain.';
+    description: 'A single execution of the observe-evaluate-decide-act-record loop.';
     displayName: 'Loop Run';
     icon: {
       type: 'blueprint';
@@ -155,19 +162,25 @@ export interface LoopRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      coveredEntities: $ObjectMetadata.Link<ObservedEntity, true>;
       evidenceEntries: $ObjectMetadata.Link<EvidenceLedgerEntry, true>;
-      observedEntities: $ObjectMetadata.Link<ObservedEntity, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'loopRunId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,12 +196,6 @@ export interface LoopRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DomainTag'
-       */
-      domainTag: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
@@ -198,12 +205,6 @@ export interface LoopRun extends $ObjectTypeDefinition {
        *   display name: 'EntityCount'
        */
       entityCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +220,33 @@ export interface LoopRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'LoopRunId'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      loopRunId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunStatus'
+       */
+      runStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StartedAt'
        */
       startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +262,7 @@ export interface LoopRun extends $ObjectTypeDefinition {
     };
     rid: 'ri.LoopRun';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'loopRunId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +272,7 @@ export const LoopRun = {
   type: 'object',
   apiName: 'LoopRun',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'loopRunId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.LoopRun',
