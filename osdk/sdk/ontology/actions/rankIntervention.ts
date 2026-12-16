@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace rankIntervention {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,10 +29,10 @@ export namespace rankIntervention {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
+    evaluationId: {
+      displayName: 'EvaluationId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     executionMode: {
@@ -38,7 +44,7 @@ export namespace rankIntervention {
     expectedImpact: {
       displayName: 'ExpectedImpact';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     governanceStatus: {
@@ -59,11 +65,17 @@ export namespace rankIntervention {
       nullable: false;
       type: 'string';
     };
-    proposedAt: {
-      displayName: 'ProposedAt';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     rank: {
       displayName: 'Rank';
@@ -71,8 +83,8 @@ export namespace rankIntervention {
       nullable: false;
       type: 'integer';
     };
-    targetEntityType: {
-      displayName: 'TargetEntityType';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,18 +104,20 @@ export namespace rankIntervention {
   };
 
   /**
-   * Assigns a rank and expected impact score to a proposed intervention based on dynamics evaluation results.
+   * Ranks a candidate intervention based on dynamics evaluation scores.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly evaluationId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expectedImpact?: ActionParam.PrimitiveType<'double'> | null;
+    readonly expectedImpact: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
@@ -111,11 +125,13 @@ export namespace rankIntervention {
 
     readonly interventionId: ActionParam.PrimitiveType<'string'>;
 
-    readonly proposedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly rank: ActionParam.PrimitiveType<'integer'>;
 
-    readonly targetEntityType?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace rankIntervention {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns a rank and expected impact score to a proposed intervention based on dynamics evaluation results.
+     * Ranks a candidate intervention based on dynamics evaluation scores.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rankIntervention.Params,
@@ -140,30 +156,32 @@ export namespace rankIntervention {
 }
 
 /**
- * Assigns a rank and expected impact score to a proposed intervention based on dynamics evaluation results.
+ * Ranks a candidate intervention based on dynamics evaluation scores.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} [evaluationId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} [expectedImpact]
+ * @param {ActionParam.PrimitiveType<"double">} expectedImpact
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} interventionDescription
  * @param {ActionParam.PrimitiveType<"string">} interventionId
- * @param {ActionParam.PrimitiveType<"timestamp">} [proposedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} rank
- * @param {ActionParam.PrimitiveType<"string">} [targetEntityType]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface rankIntervention extends ActionDefinition<rankIntervention.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rankIntervention';
-    description: 'Assigns a rank and expected impact score to a proposed intervention based on dynamics evaluation results.';
+    description: 'Ranks a candidate intervention based on dynamics evaluation scores.';
     displayName: 'Rank Intervention';
     modifiedEntities: {
       RankedIntervention: {

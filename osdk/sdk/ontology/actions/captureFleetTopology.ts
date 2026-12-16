@@ -11,29 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace captureFleetTopology {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capturedAt: {
+      displayName: 'CapturedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    edgeCount: {
-      displayName: 'EdgeCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -50,7 +50,7 @@ export namespace captureFleetTopology {
     isConsistent: {
       displayName: 'IsConsistent';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
     nodeCount: {
@@ -59,17 +59,23 @@ export namespace captureFleetTopology {
       nullable: false;
       type: 'integer';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     syncLagSeconds: {
       displayName: 'SyncLagSeconds';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
-    };
-    topologizedAt: {
-      displayName: 'TopologizedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     topologyId: {
       displayName: 'TopologyId';
@@ -92,28 +98,30 @@ export namespace captureFleetTopology {
   };
 
   /**
-   * Captures a point-in-time snapshot of fleet synchronization topology including node counts, edge counts, and sync lag metrics.
+   * Captures a point-in-time snapshot of fleet synchronization topology.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capturedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly edgeCount: ActionParam.PrimitiveType<'integer'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isConsistent?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isConsistent: ActionParam.PrimitiveType<'boolean'>;
 
     readonly nodeCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly syncLagSeconds?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly topologizedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly syncLagSeconds: ActionParam.PrimitiveType<'integer'>;
 
     readonly topologyId: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +133,7 @@ export namespace captureFleetTopology {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Captures a point-in-time snapshot of fleet synchronization topology including node counts, edge counts, and sync lag metrics.
+     * Captures a point-in-time snapshot of fleet synchronization topology.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: captureFleetTopology.Params,
@@ -140,22 +148,23 @@ export namespace captureFleetTopology {
 }
 
 /**
- * Captures a point-in-time snapshot of fleet synchronization topology including node counts, edge counts, and sync lag metrics.
+ * Captures a point-in-time snapshot of fleet synchronization topology.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [capturedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} edgeCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isConsistent]
+ * @param {ActionParam.PrimitiveType<"boolean">} isConsistent
  * @param {ActionParam.PrimitiveType<"integer">} nodeCount
- * @param {ActionParam.PrimitiveType<"integer">} [syncLagSeconds]
- * @param {ActionParam.PrimitiveType<"timestamp">} [topologizedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} syncLagSeconds
  * @param {ActionParam.PrimitiveType<"string">} topologyId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +172,7 @@ export namespace captureFleetTopology {
 export interface captureFleetTopology extends ActionDefinition<captureFleetTopology.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'captureFleetTopology';
-    description: 'Captures a point-in-time snapshot of fleet synchronization topology including node counts, edge counts, and sync lag metrics.';
+    description: 'Captures a point-in-time snapshot of fleet synchronization topology.';
     displayName: 'Capture Fleet Topology';
     modifiedEntities: {
       FleetSyncTopology: {

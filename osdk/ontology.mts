@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,99 +34,120 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-loop-system-dynamics under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objLoopRun = defineObject({
-  apiName: "LoopRun",
-  displayName: "Loop Run",
-  pluralDisplayName: "Loop Runs",
-  description: "A single execution of the observe-evaluate-decide-act-record pipeline, scoped to a set of entities and a specific analysis domain.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    runId: str(),
-    domainTag: str(),
-    startedAt: ts(),
-    completedAt: ts(),
-    status: str(),
-    entityCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objObservedEntity = defineObject({
   apiName: "ObservedEntity",
   displayName: "Observed Entity",
   pluralDisplayName: "Observed Entitys",
-  description: "A real-world entity with stock and flow facts that has been ingested into the system-dynamics model for observation.",
+  description: "A real-world entity with stock/flow facts ingested for system-dynamics modeling.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     entityName: str(),
-    entityType: str(),
-    sourceUrl: str(),
-    ingestedAt: ts(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityCategory: str(),
+    stockLevel: dbl(),
+    flowRate: dbl(),
+    lastObservedAt: ts(),
+    loopRunId: str(),
+    topologyId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,22 +157,24 @@ export const objDynamicsEvaluation = defineObject({
   apiName: "DynamicsEvaluation",
   displayName: "Dynamics Evaluation",
   pluralDisplayName: "Dynamics Evaluations",
-  description: "The scoring result produced by kotoba-lang/dynamics for a set of entities, including leverage-point math and loop-archetype structural strength.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A scoring result produced by kotoba-lang/dynamics for a given entity or loop archetype.",
+  primaryKeyPropertyApiName: "evaluationId",
+  titlePropertyApiName: "evaluationId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
     evaluationId: str(),
     leverageScore: dbl(),
+    loopArchetype: str(),
     structuralStrength: dbl(),
-    archetypeLabel: str(),
     evaluatedAt: ts(),
-    confidence: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,22 +184,24 @@ export const objRankedIntervention = defineObject({
   apiName: "RankedIntervention",
   displayName: "Ranked Intervention",
   pluralDisplayName: "Ranked Interventions",
-  description: "A proposed intervention ranked by expected system-dynamics impact, produced during the decide phase of the loop.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "A ranked intervention candidate derived from dynamics evaluation, ready for decision.",
+  primaryKeyPropertyApiName: "interventionId",
+  titlePropertyApiName: "interventionId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
     interventionId: str(),
-    rank: int(),
     interventionDescription: str(),
+    rank: int(),
     expectedImpact: dbl(),
-    targetEntityType: str(),
-    proposedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isApproved: bool(),
+    evaluationId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,22 +211,50 @@ export const objEvidenceLedgerEntry = defineObject({
   apiName: "EvidenceLedgerEntry",
   displayName: "Evidence Ledger Entry",
   pluralDisplayName: "Evidence Ledger Entrys",
-  description: "An append-only record in the evidence ledger capturing the outcome of a loop run, including reports written and decisions made.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "An append-only ledger record capturing evidence from a loop run.",
+  primaryKeyPropertyApiName: "ledgerEntryId",
+  titlePropertyApiName: "ledgerEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
     ledgerEntryId: str(),
-    ledgerFile: str(),
-    reportPath: str(),
-    appendedAt: ts(),
+    evidenceType: str(),
+    evidencePayload: str(),
+    recordedAt: ts(),
     isImmutable: bool(),
-    evidenceHash: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    loopRunId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objLoopRun = defineObject({
+  apiName: "LoopRun",
+  displayName: "Loop Run",
+  pluralDisplayName: "Loop Runs",
+  description: "A single execution of the observe-evaluate-decide-act-record loop.",
+  primaryKeyPropertyApiName: "loopRunId",
+  titlePropertyApiName: "loopRunId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    loopRunId: str(),
+    runStatus: str(),
+    startedAt: ts(),
+    completedAt: ts(),
+    entityCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,63 +264,64 @@ export const objFleetSyncTopology = defineObject({
   apiName: "FleetSyncTopology",
   displayName: "Fleet Sync Topology",
   pluralDisplayName: "Fleet Sync Topologys",
-  description: "A topology graph describing synchronization relationships among fleet entities, used for fleet-sync domain analysis within the loop.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+  description: "Topology snapshot of fleet synchronization state across entities.",
+  primaryKeyPropertyApiName: "topologyId",
+  titlePropertyApiName: "topologyId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
     topologyId: str(),
     nodeCount: int(),
-    edgeCount: int(),
     syncLagSeconds: int(),
-    topologizedAt: ts(),
     isConsistent: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    capturedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkObservedEntitiesInRun = defineLink({
-  apiName: "observedEntitiesInRun",
+export const linkObservedEntityHasEvaluation = defineLink({
+  apiName: "observedEntityHasEvaluation",
   one: {
-    object: objLoopRun,
+    object: objObservedEntity,
     metadata: {
-      apiName: "observedEntities",
-      displayName: "observedEntities",
-      pluralDisplayName: "observedEntities",
+      apiName: "evaluations",
+      displayName: "evaluations",
+      pluralDisplayName: "evaluations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objObservedEntity,
+    object: objDynamicsEvaluation,
     metadata: {
-      apiName: "containingRun",
-      displayName: "containingRun",
-      pluralDisplayName: "containingRun",
+      apiName: "observedEntity",
+      displayName: "observedEntity",
+      pluralDisplayName: "observedEntity",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkEvaluatedEntities = defineLink({
-  apiName: "evaluatedEntities",
+export const linkEvaluationYieldsIntervention = defineLink({
+  apiName: "evaluationYieldsIntervention",
   one: {
     object: objDynamicsEvaluation,
     metadata: {
-      apiName: "evaluatedEntities",
-      displayName: "evaluatedEntities",
-      pluralDisplayName: "evaluatedEntities",
+      apiName: "interventions",
+      displayName: "interventions",
+      pluralDisplayName: "interventions",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objObservedEntity,
+    object: objRankedIntervention,
     metadata: {
       apiName: "evaluation",
       displayName: "evaluation",
@@ -272,34 +329,11 @@ export const linkEvaluatedEntities = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "evaluationId",
 });
 
-export const linkProposedInterventions = defineLink({
-  apiName: "proposedInterventions",
-  one: {
-    object: objRankedIntervention,
-    metadata: {
-      apiName: "proposedInterventions",
-      displayName: "proposedInterventions",
-      pluralDisplayName: "proposedInterventions",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objDynamicsEvaluation,
-    metadata: {
-      apiName: "sourceEvaluation",
-      displayName: "sourceEvaluation",
-      pluralDisplayName: "sourceEvaluation",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkRecordedEvidence = defineLink({
-  apiName: "recordedEvidence",
+export const linkLoopRunProducesEvidence = defineLink({
+  apiName: "loopRunProducesEvidence",
   one: {
     object: objLoopRun,
     metadata: {
@@ -312,68 +346,118 @@ export const linkRecordedEvidence = defineLink({
   toMany: {
     object: objEvidenceLedgerEntry,
     metadata: {
-      apiName: "sourceRun",
-      displayName: "sourceRun",
-      pluralDisplayName: "sourceRun",
+      apiName: "loopRun",
+      displayName: "loopRun",
+      pluralDisplayName: "loopRun",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "loopRunId",
 });
 
-export const linkTopologyNodes = defineLink({
-  apiName: "topologyNodes",
+export const linkLoopRunCoversEntity = defineLink({
+  apiName: "loopRunCoversEntity",
   one: {
-    object: objFleetSyncTopology,
+    object: objLoopRun,
     metadata: {
-      apiName: "topologyNodes",
-      displayName: "topologyNodes",
-      pluralDisplayName: "topologyNodes",
+      apiName: "coveredEntities",
+      displayName: "coveredEntities",
+      pluralDisplayName: "coveredEntities",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objObservedEntity,
     metadata: {
-      apiName: "topology",
-      displayName: "topology",
-      pluralDisplayName: "topology",
+      apiName: "loopRun",
+      displayName: "loopRun",
+      pluralDisplayName: "loopRun",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "loopRunId",
+});
+
+export const linkFleetTopologyContainsEntity = defineLink({
+  apiName: "fleetTopologyContainsEntity",
+  one: {
+    object: objFleetSyncTopology,
+    metadata: {
+      apiName: "topologyEntities",
+      displayName: "topologyEntities",
+      pluralDisplayName: "topologyEntities",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objObservedEntity,
+    metadata: {
+      apiName: "fleetTopology",
+      displayName: "fleetTopology",
+      pluralDisplayName: "fleetTopology",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "topologyId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "loopSystemDynamicsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "loopSystemDynamicsGovernedRecords",
+      displayName: "loopSystemDynamicsGovernedRecords",
+      pluralDisplayName: "loopSystemDynamicsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objObservedEntity,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "loopSystemDynamicsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "loopSystemDynamicsDomainItems",
+      displayName: "loopSystemDynamicsDomainItems",
+      pluralDisplayName: "loopSystemDynamicsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objObservedEntity,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionStartLoopRun = defineCreateObjectAction({
   objectType: objLoopRun,
   apiName: "start-loop-run",
   displayName: "Start Loop Run",
-  description: "Initiates a new system-dynamics loop run for a specified domain tag and set of observed entities, transitioning status to running.",
+  description: "Initiates a new system-dynamics loop run with a specified set of entities.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    runId: reqStr(),
-    domainTag: reqStr(),
+    loopRunId: reqStr(),
+    runStatus: reqStr(),
     startedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCompleteLoopRun = defineCreateObjectAction({
-  objectType: objLoopRun,
-  apiName: "complete-loop-run",
-  displayName: "Complete Loop Run",
-  description: "Marks a running loop run as completed, sets the completedAt timestamp, and triggers evidence ledger recording.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    runId: reqStr(),
-    domainTag: reqStr(),
-    startedAt: reqTs(),
+    completedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -386,13 +470,13 @@ export const actionIngestEntityFacts = defineCreateObjectAction({
   objectType: objObservedEntity,
   apiName: "ingest-entity-facts",
   displayName: "Ingest Entity Facts",
-  description: "Creates or updates an observed entity record with real-world stock and flow facts from an external data source.",
+  description: "Ingests real stock/flow facts for an observed entity from external sources.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     entityName: reqStr(),
-    entityType: reqStr(),
-    sourceUrl: reqStr(),
+    entityCategory: reqStr(),
+    stockLevel: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -405,13 +489,13 @@ export const actionRankIntervention = defineCreateObjectAction({
   objectType: objRankedIntervention,
   apiName: "rank-intervention",
   displayName: "Rank Intervention",
-  description: "Assigns a rank and expected impact score to a proposed intervention based on dynamics evaluation results.",
+  description: "Ranks a candidate intervention based on dynamics evaluation scores.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
     interventionId: reqStr(),
-    rank: reqInt(),
     interventionDescription: reqStr(),
+    rank: reqInt(),
+    expectedImpact: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -424,13 +508,32 @@ export const actionAppendEvidenceEntry = defineCreateObjectAction({
   objectType: objEvidenceLedgerEntry,
   apiName: "append-evidence-entry",
   displayName: "Append Evidence Entry",
-  description: "Appends a new immutable entry to the evidence ledger, recording the report path and cryptographic hash of the evidence payload.",
+  description: "Appends an immutable evidence record to the ledger for auditability.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
     ledgerEntryId: reqStr(),
-    ledgerFile: reqStr(),
-    reportPath: reqStr(),
+    evidenceType: reqStr(),
+    evidencePayload: reqStr(),
+    recordedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCompleteLoopRun = defineCreateObjectAction({
+  objectType: objLoopRun,
+  apiName: "complete-loop-run",
+  displayName: "Complete Loop Run",
+  description: "Marks a loop run as completed and records final status.",
+  status: "active",
+  parameterConfiguration: {
+    loopRunId: reqStr(),
+    runStatus: reqStr(),
+    startedAt: reqTs(),
+    completedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -443,13 +546,13 @@ export const actionCaptureFleetTopology = defineCreateObjectAction({
   objectType: objFleetSyncTopology,
   apiName: "capture-fleet-topology",
   displayName: "Capture Fleet Topology",
-  description: "Captures a point-in-time snapshot of fleet synchronization topology including node counts, edge counts, and sync lag metrics.",
+  description: "Captures a point-in-time snapshot of fleet synchronization topology.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
     topologyId: reqStr(),
     nodeCount: reqInt(),
-    edgeCount: reqInt(),
+    syncLagSeconds: reqInt(),
+    isConsistent: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

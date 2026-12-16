@@ -17,25 +17,38 @@ import type {
 
 export namespace FleetSyncTopology {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'capturedAt'
     | 'createdAt'
-    | 'edgeCount'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isConsistent'
     | 'nodeCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'syncLagSeconds'
-    | 'topologizedAt'
     | 'topologyId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly topologyNodes: ObservedEntity.ObjectSet;
+    readonly topologyEntities: ObservedEntity.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapturedAt'
+     */
+    readonly capturedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +58,9 @@ export namespace FleetSyncTopology {
     /**
      *   property status: active
      *
-     *   display name: 'EdgeCount'
-     */
-    readonly edgeCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,21 +88,27 @@ export namespace FleetSyncTopology {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SyncLagSeconds'
      */
     readonly syncLagSeconds: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TopologizedAt'
-     */
-    readonly topologizedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'TopologyId'
      */
-    readonly topologyId: $PropType['string'] | undefined;
+    readonly topologyId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -135,16 +142,16 @@ export interface FleetSyncTopology extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FleetSyncTopology';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'topologyId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FleetSyncTopology.ObjectSet;
     props: FleetSyncTopology.Props;
     linksType: FleetSyncTopology.Links;
     strictProps: FleetSyncTopology.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'topologyId';
     apiName: 'FleetSyncTopology';
-    description: 'A topology graph describing synchronization relationships among fleet entities, used for fleet-sync domain analysis within the loop.';
+    description: 'Topology snapshot of fleet synchronization state across entities.';
     displayName: 'Fleet Sync Topology';
     icon: {
       type: 'blueprint';
@@ -153,18 +160,30 @@ export interface FleetSyncTopology extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      topologyNodes: $ObjectMetadata.Link<ObservedEntity, true>;
+      topologyEntities: $ObjectMetadata.Link<ObservedEntity, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'topologyId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapturedAt'
+       */
+      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,21 +193,9 @@ export interface FleetSyncTopology extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EdgeCount'
-       */
-      edgeCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +223,27 @@ export interface FleetSyncTopology extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SyncLagSeconds'
        */
       syncLagSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TopologizedAt'
-       */
-      topologizedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'TopologyId'
        */
-      topologyId: $PropertyDef<'string', 'nullable', 'single'>;
+      topologyId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +259,7 @@ export interface FleetSyncTopology extends $ObjectTypeDefinition {
     };
     rid: 'ri.FleetSyncTopology';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'topologyId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +269,7 @@ export const FleetSyncTopology = {
   type: 'object',
   apiName: 'FleetSyncTopology',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'topologyId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FleetSyncTopology',

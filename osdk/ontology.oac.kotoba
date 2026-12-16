@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-loop-system-dynamics")
   (:iri-base "https://itonami.cloud/ns/loop-system-dynamics#")
-
-  (class :loop-system-dynamics/LoopRun
-    (:extends [:kotoba/Resource])
-    (:implements [:loop-system-dynamics/DomainGovernedArtifact])
-    (:primary-key :loop-system-dynamics/entityId)
-    (:required [:loop-system-dynamics/entityId :loop-system-dynamics/runId :loop-system-dynamics/domainTag :loop-system-dynamics/startedAt :loop-system-dynamics/completedAt :loop-system-dynamics/status :loop-system-dynamics/entityCount])
-    (:invariant "A loop run must traverse all five phases in strict order; no phase may be skipped or revisited out of sequence.")
-    (:meaning "Governs the ordered sequence of observe-evaluate-decide-act-record-evidence phases within a loop run."))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :loop-system-dynamics/ObservedEntity
     (:extends [:kotoba/Resource])
-    (:implements [:loop-system-dynamics/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :loop-system-dynamics/entityId)
-    (:required [:loop-system-dynamics/entityId :loop-system-dynamics/entityName :loop-system-dynamics/entityType :loop-system-dynamics/sourceUrl :loop-system-dynamics/ingestedAt :loop-system-dynamics/isVerified])
-    (:invariant "An observed entity must have at least one sourceUrl and must not be marked isVerified unless cross-referenced against at least two independe")
-    (:meaning "Tracks the real-world data source and verification status for every observed entity."))
+    (:required [:loop-system-dynamics/entityId :loop-system-dynamics/entityName :loop-system-dynamics/entityCategory :loop-system-dynamics/stockLevel :loop-system-dynamics/flowRate :loop-system-dynamics/lastObservedAt :loop-system-dynamics/loopRunId :loop-system-dynamics/topologyId])
+    (:invariant "A LoopRun must transition through started -> evaluating -> deciding -> completed in order; no backward transitions are permitted.")
+    (:meaning "governs"))
 
   (class :loop-system-dynamics/DynamicsEvaluation
     (:extends [:kotoba/Resource])
-    (:implements [:loop-system-dynamics/DomainGovernedArtifact])
-    (:primary-key :loop-system-dynamics/entityId)
-    (:required [:loop-system-dynamics/entityId :loop-system-dynamics/evaluationId :loop-system-dynamics/leverageScore :loop-system-dynamics/structuralStrength :loop-system-dynamics/archetypeLabel :loop-system-dynamics/evaluatedAt :loop-system-dynamics/confidence])
-    (:invariant "Once an EvidenceLedgerEntry has isImmutable set to true, no subsequent action may modify its properties or append a conflicting entry with t")
-    (:meaning "Enforces append-only semantics on the evidence ledger to preserve audit trail integrity."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :loop-system-dynamics/evaluationId)
+    (:required [:loop-system-dynamics/evaluationId :loop-system-dynamics/leverageScore :loop-system-dynamics/loopArchetype :loop-system-dynamics/structuralStrength :loop-system-dynamics/evaluatedAt :loop-system-dynamics/entityId])
+    (:invariant "Every EvidenceLedgerEntry must have isImmutable=true once recorded; no mutation of existing entries is allowed.")
+    (:meaning "invariant"))
 
   (class :loop-system-dynamics/RankedIntervention
     (:extends [:kotoba/Resource])
-    (:implements [:loop-system-dynamics/DomainGovernedArtifact])
-    (:primary-key :loop-system-dynamics/entityId)
-    (:required [:loop-system-dynamics/entityId :loop-system-dynamics/interventionId :loop-system-dynamics/rank :loop-system-dynamics/interventionDescription :loop-system-dynamics/expectedImpact :loop-system-dynamics/targetEntityType :loop-system-dynamics/proposedAt])
-    (:invariant "A DynamicsEvaluation must reference a computation performed by kotoba-lang/dynamics; no local reimplementation of Meadows leverage-point mat")
-    (:meaning "Ensures that dynamics scoring truth is delegated to kotoba-lang/dynamics rather than reimplemented locally."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :loop-system-dynamics/interventionId)
+    (:required [:loop-system-dynamics/interventionId :loop-system-dynamics/interventionDescription :loop-system-dynamics/rank :loop-system-dynamics/expectedImpact :loop-system-dynamics/isApproved :loop-system-dynamics/evaluationId])
+    (:invariant "A DynamicsEvaluation must be linked to exactly one ObservedEntity; orphan evaluations without an entity are invalid.")
+    (:meaning "governs"))
 
   (class :loop-system-dynamics/EvidenceLedgerEntry
     (:extends [:kotoba/Resource])
-    (:implements [:loop-system-dynamics/DomainGovernedArtifact])
-    (:primary-key :loop-system-dynamics/entityId)
-    (:required [:loop-system-dynamics/entityId :loop-system-dynamics/ledgerEntryId :loop-system-dynamics/ledgerFile :loop-system-dynamics/reportPath :loop-system-dynamics/appendedAt :loop-system-dynamics/isImmutable :loop-system-dynamics/evidenceHash])
-    (:invariant "Any ObservedEntity ingested into the system must be processable by the loop pipeline; no entity may be excluded from evaluation based on pol")
-    (:meaning "Enforces the ADR-2607203000 rule that no entity or organization is categorically out of scope for system-dynamics modeling."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :loop-system-dynamics/ledgerEntryId)
+    (:required [:loop-system-dynamics/ledgerEntryId :loop-system-dynamics/evidenceType :loop-system-dynamics/evidencePayload :loop-system-dynamics/recordedAt :loop-system-dynamics/isImmutable :loop-system-dynamics/loopRunId])
+    (:invariant "Within a single DynamicsEvaluation, no two RankedInterventions may share the same rank value.")
+    (:meaning "invariant"))
+
+  (class :loop-system-dynamics/LoopRun
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :loop-system-dynamics/loopRunId)
+    (:required [:loop-system-dynamics/loopRunId :loop-system-dynamics/runStatus :loop-system-dynamics/startedAt :loop-system-dynamics/completedAt :loop-system-dynamics/entityCount])
+    (:invariant "A FleetSyncTopology with isConsistent=false must have syncLagSeconds > 0; a consistent topology must have syncLagSeconds = 0.")
+    (:meaning "governs"))
 
   (class :loop-system-dynamics/FleetSyncTopology
     (:extends [:kotoba/Resource])
-    (:implements [:loop-system-dynamics/DomainGovernedArtifact])
-    (:primary-key :loop-system-dynamics/entityId)
-    (:required [:loop-system-dynamics/entityId :loop-system-dynamics/topologyId :loop-system-dynamics/nodeCount :loop-system-dynamics/edgeCount :loop-system-dynamics/syncLagSeconds :loop-system-dynamics/topologizedAt :loop-system-dynamics/isConsistent])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :loop-system-dynamics/topologyId)
+    (:required [:loop-system-dynamics/topologyId :loop-system-dynamics/nodeCount :loop-system-dynamics/syncLagSeconds :loop-system-dynamics/isConsistent :loop-system-dynamics/capturedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A topology graph describing synchronization relationships among fleet entities, used for fleet-sync domain analysis within the loop."))
+    (:meaning "Topology snapshot of fleet synchronization state across entities."))
 
-  (relation :loop-system-dynamics/observedEntitiesInRun
-    (:from :loop-system-dynamics/LoopRun)
-    (:to :loop-system-dynamics/ObservedEntity)
-    (:foreign-key :loop-system-dynamics/entityId))
-
-  (relation :loop-system-dynamics/evaluatedEntities
-    (:from :loop-system-dynamics/DynamicsEvaluation)
-    (:to :loop-system-dynamics/ObservedEntity)
-    (:foreign-key :loop-system-dynamics/entityId))
-
-  (relation :loop-system-dynamics/proposedInterventions
-    (:from :loop-system-dynamics/RankedIntervention)
+  (relation :loop-system-dynamics/observedEntityHasEvaluation
+    (:from :loop-system-dynamics/ObservedEntity)
     (:to :loop-system-dynamics/DynamicsEvaluation)
     (:foreign-key :loop-system-dynamics/entityId))
 
-  (relation :loop-system-dynamics/recordedEvidence
+  (relation :loop-system-dynamics/evaluationYieldsIntervention
+    (:from :loop-system-dynamics/DynamicsEvaluation)
+    (:to :loop-system-dynamics/RankedIntervention)
+    (:foreign-key :loop-system-dynamics/evaluationId))
+
+  (relation :loop-system-dynamics/loopRunProducesEvidence
     (:from :loop-system-dynamics/LoopRun)
     (:to :loop-system-dynamics/EvidenceLedgerEntry)
-    (:foreign-key :loop-system-dynamics/entityId))
+    (:foreign-key :loop-system-dynamics/loopRunId))
 
-  (relation :loop-system-dynamics/topologyNodes
+  (relation :loop-system-dynamics/loopRunCoversEntity
+    (:from :loop-system-dynamics/LoopRun)
+    (:to :loop-system-dynamics/ObservedEntity)
+    (:foreign-key :loop-system-dynamics/loopRunId))
+
+  (relation :loop-system-dynamics/fleetTopologyContainsEntity
     (:from :loop-system-dynamics/FleetSyncTopology)
     (:to :loop-system-dynamics/ObservedEntity)
-    (:foreign-key :loop-system-dynamics/entityId))
+    (:foreign-key :loop-system-dynamics/topologyId))
+
+  (cross-relation :loop-system-dynamics/loopSystemDynamicsToRepositoryAnchor
+    (:from :loop-system-dynamics/ObservedEntity)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :loop-system-dynamics/repositoryAnchorId))
+
+  (cross-relation :loop-system-dynamics/loopSystemDynamicsToCanonicalParent
+    (:from :loop-system-dynamics/ObservedEntity)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :loop-system-dynamics/canonicalTargetId))
 
   (action :loop-system-dynamics/start-loop-run
     (:target :loop-system-dynamics/LoopRun)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates a new system-dynamics loop run for a specified domain tag and set of observed entities, transitioning status to running."))
-
-  (action :loop-system-dynamics/complete-loop-run
-    (:target :loop-system-dynamics/LoopRun)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a running loop run as completed, sets the completedAt timestamp, and triggers evidence ledger recording."))
+    (:meaning "Initiates a new system-dynamics loop run with a specified set of entities."))
 
   (action :loop-system-dynamics/ingest-entity-facts
     (:target :loop-system-dynamics/ObservedEntity)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates or updates an observed entity record with real-world stock and flow facts from an external data source."))
+    (:meaning "Ingests real stock/flow facts for an observed entity from external sources."))
 
   (action :loop-system-dynamics/rank-intervention
     (:target :loop-system-dynamics/RankedIntervention)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assigns a rank and expected impact score to a proposed intervention based on dynamics evaluation results."))
+    (:meaning "Ranks a candidate intervention based on dynamics evaluation scores."))
 
   (action :loop-system-dynamics/append-evidence-entry
     (:target :loop-system-dynamics/EvidenceLedgerEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Appends a new immutable entry to the evidence ledger, recording the report path and cryptographic hash of the evidence payload."))
+    (:meaning "Appends an immutable evidence record to the ledger for auditability."))
+
+  (action :loop-system-dynamics/complete-loop-run
+    (:target :loop-system-dynamics/LoopRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a loop run as completed and records final status."))
 
   (action :loop-system-dynamics/capture-fleet-topology
     (:target :loop-system-dynamics/FleetSyncTopology)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Captures a point-in-time snapshot of fleet synchronization topology including node counts, edge counts, and sync lag metrics."))
+    (:meaning "Captures a point-in-time snapshot of fleet synchronization topology."))
 
 )

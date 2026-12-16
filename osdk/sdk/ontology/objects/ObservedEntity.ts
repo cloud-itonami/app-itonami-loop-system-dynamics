@@ -1,9 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LoopRun } from './LoopRun.js';
 import type { DynamicsEvaluation } from './DynamicsEvaluation.js';
+import type { LoopRun } from './LoopRun.js';
 import type { FleetSyncTopology } from './FleetSyncTopology.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +21,39 @@ import type {
 
 export namespace ObservedEntity {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityCategory'
     | 'entityId'
     | 'entityName'
-    | 'entityType'
     | 'executionMode'
+    | 'flowRate'
     | 'governanceStatus'
-    | 'ingestedAt'
-    | 'isVerified'
-    | 'sourceUrl'
+    | 'lastObservedAt'
+    | 'loopRunId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'stockLevel'
+    | 'topologyId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containingRun: $SingleLinkAccessor<LoopRun>;
-    readonly evaluation: $SingleLinkAccessor<DynamicsEvaluation>;
-    readonly topology: $SingleLinkAccessor<FleetSyncTopology>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly evaluations: DynamicsEvaluation.ObjectSet;
+    readonly fleetTopology: $SingleLinkAccessor<FleetSyncTopology>;
+    readonly loopRun: $SingleLinkAccessor<LoopRun>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,6 +69,12 @@ export namespace ObservedEntity {
     /**
      *   property status: active
      *
+     *   display name: 'EntityCategory'
+     */
+    readonly entityCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -66,15 +87,15 @@ export namespace ObservedEntity {
     /**
      *   property status: active
      *
-     *   display name: 'EntityType'
-     */
-    readonly entityType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FlowRate'
+     */
+    readonly flowRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -84,21 +105,39 @@ export namespace ObservedEntity {
     /**
      *   property status: active
      *
-     *   display name: 'IngestedAt'
+     *   display name: 'LastObservedAt'
      */
-    readonly ingestedAt: $PropType['timestamp'] | undefined;
+    readonly lastObservedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'LoopRunId'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly loopRunId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StockLevel'
+     */
+    readonly stockLevel: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TopologyId'
+     */
+    readonly topologyId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +180,7 @@ export interface ObservedEntity extends $ObjectTypeDefinition {
     strictProps: ObservedEntity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ObservedEntity';
-    description: 'A real-world entity with stock and flow facts that has been ingested into the system-dynamics model for observation.';
+    description: 'A real-world entity with stock/flow facts ingested for system-dynamics modeling.';
     displayName: 'Observed Entity';
     icon: {
       type: 'blueprint';
@@ -150,20 +189,28 @@ export interface ObservedEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingRun: $ObjectMetadata.Link<LoopRun, false>;
-      evaluation: $ObjectMetadata.Link<DynamicsEvaluation, false>;
-      topology: $ObjectMetadata.Link<FleetSyncTopology, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      evaluations: $ObjectMetadata.Link<DynamicsEvaluation, true>;
+      fleetTopology: $ObjectMetadata.Link<FleetSyncTopology, false>;
+      loopRun: $ObjectMetadata.Link<LoopRun, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +226,12 @@ export interface ObservedEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityCategory'
+       */
+      entityCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -191,15 +244,15 @@ export interface ObservedEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityType'
-       */
-      entityType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FlowRate'
+       */
+      flowRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,21 +262,39 @@ export interface ObservedEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IngestedAt'
+       *   display name: 'LastObservedAt'
        */
-      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastObservedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'LoopRunId'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      loopRunId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StockLevel'
+       */
+      stockLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TopologyId'
+       */
+      topologyId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

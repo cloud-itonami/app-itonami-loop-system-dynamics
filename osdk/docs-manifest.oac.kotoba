@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-loop-system-dynamics
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.loopsystemdynamics.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-loop-system-dynamics")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "FINDINGS.md")
+    (:md/role :doc)
+    (:md/bytes 531427)
+    (:md/sha256 "81097f2073e8c85a60eb0de129e5267dcfc0b03c6146b2d9b36ebdb124523309"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 42097)
+    (:md/sha256 "1ab57b838a1d496da4eafed02879480b230f1c2d953bf6e429e02fd2de6bf20c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1202)
+    (:md/sha256 "b40b28cddf50e90972ad9de05265c441e15b45499ae89241764b32c9f08a6151"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "hermes/profiles/yataverse-sd/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2872)
+    (:md/sha256 "74373501a81cc5e54178fe865b1e517e4aedc50522935e437333f97449231399"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "reports/fleet-sync-topology.md")
+    (:md/role :doc)
+    (:md/bytes 4993)
+    (:md/sha256 "81c15fef36213ba3f364ce93bb7f6e90a575144d691e18af989bf12b2a3b7bfa"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "reports/token-economy-comparison.md")
+    (:md/role :doc)
+    (:md/bytes 5845)
+    (:md/sha256 "91cfd5c6d3ae93f78aee518e6fe5badb80e18e873b93df9ec80ad9dc44ad69ad"))
+
+)

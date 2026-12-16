@@ -18,8 +18,7 @@ import type {
 
 export namespace DynamicsEvaluation {
   export type PropertyKeys =
-    | 'archetypeLabel'
-    | 'confidence'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -28,28 +27,25 @@ export namespace DynamicsEvaluation {
     | 'executionMode'
     | 'governanceStatus'
     | 'leverageScore'
+    | 'loopArchetype'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'structuralStrength'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evaluatedEntities: ObservedEntity.ObjectSet;
-    readonly sourceEvaluation: $SingleLinkAccessor<RankedIntervention>;
+    readonly interventions: RankedIntervention.ObjectSet;
+    readonly observedEntity: $SingleLinkAccessor<ObservedEntity>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArchetypeLabel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly archetypeLabel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Confidence'
-     */
-    readonly confidence: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,7 +63,7 @@ export namespace DynamicsEvaluation {
      *
      *   display name: 'EntityId'
      */
-    readonly entityId: $PropType['string'];
+    readonly entityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,7 +75,7 @@ export namespace DynamicsEvaluation {
      *
      *   display name: 'EvaluationId'
      */
-    readonly evaluationId: $PropType['string'] | undefined;
+    readonly evaluationId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -98,6 +94,24 @@ export namespace DynamicsEvaluation {
      *   display name: 'LeverageScore'
      */
     readonly leverageScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LoopArchetype'
+     */
+    readonly loopArchetype: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +151,16 @@ export interface DynamicsEvaluation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DynamicsEvaluation';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'evaluationId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DynamicsEvaluation.ObjectSet;
     props: DynamicsEvaluation.Props;
     linksType: DynamicsEvaluation.Links;
     strictProps: DynamicsEvaluation.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'evaluationId';
     apiName: 'DynamicsEvaluation';
-    description: 'The scoring result produced by kotoba-lang/dynamics for a set of entities, including leverage-point math and loop-archetype structural strength.';
+    description: 'A scoring result produced by kotoba-lang/dynamics for a given entity or loop archetype.';
     displayName: 'Dynamics Evaluation';
     icon: {
       type: 'blueprint';
@@ -155,31 +169,25 @@ export interface DynamicsEvaluation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatedEntities: $ObjectMetadata.Link<ObservedEntity, true>;
-      sourceEvaluation: $ObjectMetadata.Link<RankedIntervention, false>;
+      interventions: $ObjectMetadata.Link<RankedIntervention, true>;
+      observedEntity: $ObjectMetadata.Link<ObservedEntity, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'evaluationId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArchetypeLabel'
+       *   display name: 'CanonicalTargetId'
        */
-      archetypeLabel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Confidence'
-       */
-      confidence: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,7 +205,7 @@ export interface DynamicsEvaluation extends $ObjectTypeDefinition {
        *
        *   display name: 'EntityId'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,7 +217,7 @@ export interface DynamicsEvaluation extends $ObjectTypeDefinition {
        *
        *   display name: 'EvaluationId'
        */
-      evaluationId: $PropertyDef<'string', 'nullable', 'single'>;
+      evaluationId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,6 +239,24 @@ export interface DynamicsEvaluation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LoopArchetype'
+       */
+      loopArchetype: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'StructuralStrength'
        */
       structuralStrength: $PropertyDef<'double', 'nullable', 'single'>;
@@ -249,7 +275,7 @@ export interface DynamicsEvaluation extends $ObjectTypeDefinition {
     };
     rid: 'ri.DynamicsEvaluation';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'evaluationId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +285,7 @@ export const DynamicsEvaluation = {
   type: 'object',
   apiName: 'DynamicsEvaluation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'evaluationId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DynamicsEvaluation',
